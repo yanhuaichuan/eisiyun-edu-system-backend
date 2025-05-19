@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.dao.HomeworkMapper">
+
+
+    <select id="selectPageInner" resultType="com.example.entity.Homework">
+        select h.id, k.kechengmingcheng kechengName, z.`name` zhangjieName, s.shijuanmingcheng shijuanName, `status`
+        from homework h
+        inner join kecheng k
+        on h.kecheng_id = k.id
+        inner join zhangjie z
+        on z.id = h.zhangjie_id
+        inner join shijuan s
+        on s.id = h.shijuan_id
+        <where>
+            <if test="ew.kechengId != null and ew.kechengId != 0">
+                and h.kecheng_id = #{ew.kechengId}
+            </if>
+            <if test="ew.zhangjieId != null and ew.zhangjieId != 0">
+                and h.zhangjie_id = #{ew.zhangjieId}
+            </if>
+            <if test="ew.id != null and ew.id != 0">
+                and h.id = #{ew.id}
+            </if>
+            <if test="ew.status != null and ew.status != ''">
+                and h.status = #{ew.status}
+            </if>
+            <if test="ew.userId != null and ew.userId != ''">
+                and h.user_id = #{ew.userId}
+            </if>
+        </where>
+
+        order by h.create_time desc
+    </select>
+    <select id="selectFindZhangjieList" resultType="com.example.entity.Homework">
+        SELECT DISTINCT zhangjie_id,
+        z.`name` zhangjieName
+        FROM homework h
+        INNER JOIN zhangjie z ON z.id = h.zhangjie_id
+        <where>
+            <if test="userId != null and userId != ''">
+                and h.user_id = #{userId}
+            </if>
+        </where>
+    </select>
+    <select id="selectFindKechegList" resultType="com.example.entity.Homework">
+        SELECT DISTINCT kecheng_id,
+        k.kechengmingcheng kechengName
+        FROM homework h
+        INNER JOIN kecheng k ON h.kecheng_id = k.id
+        <where>
+            <if test="userId != null and userId != ''">
+                and h.user_id = #{userId}
+            </if>
+        </where>
+    </select>
+</mapper>
